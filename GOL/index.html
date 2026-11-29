@@ -21,8 +21,8 @@
     <meta name="twitter:description" content="Explore Conway's Game of Life in your browser. Draw, simulate, and browse a vast handpicked lexicon of Life patterns!" />
     <meta name="twitter:image" content="https://parkes-codes.github.io/website2/images/golthumb.png"/>
     <link rel="icon" type="image/x-icon" href="https://parkes-codes.github.io/website2/images/icon.ico" />
-  <script type="module" crossorigin src="./assets/index-Dfs89mhr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D_-n4x6G.css">
+  <script type="module" crossorigin src="./assets/index-Ccc7ijkd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CLLEAEu3.css">
 </head>
 <body>
  <canvas id="gamecanvas"></canvas>
@@ -36,18 +36,15 @@
  </div>
 
 <div id="alerttext"></div>
-<span id="watermark" style="left: 5px; top:5px; position: fixed; z-index: 3; font-size: 10px; opacity: 50%;">Written by <a target = "_blank" href="https://parkes-codes.github.io" style="color:#cde">parkes-codes</a> © 2026</span>
+<span id="watermark" style="left: 5px; top:5px; position: fixed; z-index: 3; font-size: 10px; opacity: 50%;">Written by <a target = "_blank" href="https://parkes-codes.github.io" tabindex="-1" style="color:#cde">parkes-codes</a> © 2026</span>
 <div id="btnrow">
-    <button id="import2" class="buttons" tabindex="7">Import RLE</button>
-    <button id="export2" class="buttons" tabindex="8">Export RLE</button>
+
 </div>
 <div id="btnrow2">
-    <button id="lex" class="buttons" tabindex="10">Lexicon</button>
-    <button id="controls" class="buttons" tabindex="11">Controls</button>
+
 </div>
 <div id="btnrow3">
-    <input type="number" placeholder="tps" value="60" id="tpsInput" class="buttons" tabindex="14" title="Ticks per Second">
-    <input type="number" placeholder="tpt" value="1" id="tptInput" class="buttons" tabindex="13" title="Ticks per Tick">
+
 </div>
 
 <div id="controlsMenu" class="bigmenu">
@@ -147,11 +144,10 @@
   <div id="lexBack" class="bigmenu-back"></div>
   <div id="lexicon-inner" class="bigmenu-inner">
     <h2 style="margin-top: -10px">Lexicon</h2>
-    <button style="opacity:0;position:absolute;pointer-events:none;" tabindex="12" aria-hidden="true" id="invBtn"></button>
     <p>List of my favorite patterns in game of life. A couple are made by me.</p>
     <p>Credit to <a href="https://conwaylife.com/wiki" target="_blank" rel="noopener noreferrer" tabindex="14">ConwayLife</a> Wiki and Forums, <a href="https://golly.sourceforge.io/webapp/golly.html" target="_blank" rel="noopener noreferrer" tabindex="15">Golly</a> (a few), and <a href="https://catagolue.hatsya.com" target="_blank" rel="noopener noreferrer" tabindex="16">Catagolue</a></p>
     
-    <button id="surprisebtn">Surprise Me</button>
+    <button id="surprisebtn" tabindex="17">Surprise Me</button>
     <div class="collapsible-block">
       <div class="collapsible-header">Randoms</div>
       <div class="collapsible-body">
@@ -200,6 +196,7 @@
         <p>Queen Bee Turner <a class="link" onclick="loadLexi('qbhassle')">Spawn</a></p>
         <p>Extendable Low Periods <a class="link" onclick="loadLexi('lowper')">Spawn</a></p>
         <p>Honey Farm Hasslers <a class="link" onclick="loadLexi('honeyfarms')">Spawn</a></p>
+        <p>182 Pi Hassler <a class="link" onclick="loadLexi('182pihassle')">Spawn</a></p>
       </div>
     </div>
   
