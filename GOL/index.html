@@ -21,7 +21,7 @@
     <meta name="twitter:description" content="Explore Conway's Game of Life in your browser. Draw, simulate, and browse a vast handpicked lexicon of Life patterns!" />
     <meta name="twitter:image" content="https://parkes-codes.github.io/website2/images/golthumb.png"/>
     <link rel="icon" type="image/x-icon" href="https://parkes-codes.github.io/website2/images/icon.ico" />
-  <script type="module" crossorigin src="./assets/index-szhjrex8.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dfs89mhr.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D_-n4x6G.css">
 </head>
 <body>
@@ -142,6 +142,7 @@
     
   </div>
 </div>
+
 <div id="lexicon" class="bigmenu">
   <div id="lexBack" class="bigmenu-back"></div>
   <div id="lexicon-inner" class="bigmenu-inner">
@@ -162,7 +163,6 @@
         <p>Random Pattern (500x500) <a class="link" onclick="loadLexi('rand500')">Generate</a></p>
       </div>
     </div>
-    
     <div class="collapsible-block">
       <div class="collapsible-header">Oscillators</div>
       <div class="collapsible-body">
@@ -202,419 +202,451 @@
         <p>Honey Farm Hasslers <a class="link" onclick="loadLexi('honeyfarms')">Spawn</a></p>
       </div>
     </div>
-    
-    <div class="collapsible-block">
-      <div class="collapsible-header">Spaceships</div>
-      <div class="collapsible-body">
-        <p>Orthogonal 2c/5 ship 1 <a class="link" onclick="loadLexi('spaceship1N')">Spawn</a></p>
-        <p>Orthogonal 2c/5 ship 2 <a class="link" onclick="loadLexi('spaceship5')">Spawn</a></p>
-        <p>Orthogonal c/3 <a class="link" onclick="loadLexi('c/3spaceship')">Spawn</a></p>
-        <p>Unorthogonal c/5 <a class="link" onclick="loadLexi('spaceship6')">Spawn</a></p>
-        <p>295P5H1V1 <a class="link" onclick="loadLexi('diagship')">Spawn</a></p>
-        <p>Growing 3c/7 Spaceship <a class="link" onclick="loadLexi('3c7grow')">Spawn</a></p>
-        <p>Growing Wing (Flying Wing) <a class="link" onclick="loadLexi('flyingwing')">Spawn</a></p>
-        <p>Snail (c/5) <a class="link" onclick="loadLexi('snail')">Spawn</a></p>
-        <p>Weekender (2c/7) <a class="link" onclick="loadLexi('weekender')">Spawn</a></p>
-        <p>c/4 <a class="link" onclick="loadLexi('c/4')">Spawn</a></p>
-        <p>c/5 Pulsar Pusher <a class="link" onclick="loadLexi('trafpush')">Spawn</a></p>
-        <p>c/6 <a class="link" onclick="loadLexi('c/6ship')">Spawn</a></p>
-        <p>c/7 (loafer) <a class="link" onclick="loadLexi('loafer')">Spawn</a></p>
-        <p>c/8d (walrus) <a class="link" onclick="loadLexi('c/8')">Spawn</a></p>
-        <p>c7 Wave Ship <a class="link" onclick="loadLexi('c7wave')">Spawn</a></p>
-        <p>3c/7 Ship <a class="link" onclick="loadLexi('3c/7')">Spawn</a></p>
-        <p>c/10 Ship <a class="link" onclick="loadLexi('c10ship')">Spawn</a></p>
-        <p>c/10 Ship 2 <a class="link" onclick="loadLexi('copperhead')">Spawn</a></p>
-        <p>2 Dragon Tagalong <a class="link" onclick="loadLexi('2drags')">Spawn</a></p>
-        <p>Mega Overweight Spaceship Escort <a class="link" onclick="loadLexi('megaOWSS')">Spawn</a></p>
-        <p>Blinker Spaceship (Infinitely Growing) <a class="link" onclick="loadLexi('blinkership')">Spawn</a></p>
-        <p>Adjustable Spaceship (p1136 here) <a class="link" onclick="loadLexi('ajss')">Spawn</a></p>
-        <p>Period 2c/6 Ships Collection <a class="link" onclick="loadLexi('p6ships')">Spawn</a></p>
-        <p>Period c/4 Ships Collection <a class="link" onclick="loadLexi('c4s')">Spawn</a></p>
-        <p>Glider Ships Collection <a class="link" onclick="loadLexi('unorthogonalShips')">Spawn</a></p>
-        <p>Glider Eater Eater <a class="link" onclick="loadLexi('glidereatereater')">Spawn</a></p>
-        <p>13-engine Cordership (8c/96) <a class="link" onclick="loadLexi('13engcorder')">Spawn</a></p>
-      </div>
+  
+  <div class="collapsible-block">
+    <div class="collapsible-header">Spaceships</div>
+    <div class="collapsible-body">
+      <p>Orthogonal 2c/5 ship 1 <a class="link" onclick="loadLexi('spaceship1N')">Spawn</a></p>
+      <p>Orthogonal 2c/5 ship 2 <a class="link" onclick="loadLexi('spaceship5')">Spawn</a></p>
+      <p>Orthogonal c/3 <a class="link" onclick="loadLexi('c/3spaceship')">Spawn</a></p>
+      <p>Unorthogonal c/5 <a class="link" onclick="loadLexi('spaceship6')">Spawn</a></p>
+      <p>295P5H1V1 <a class="link" onclick="loadLexi('diagship')">Spawn</a></p>
+      <p>Growing 3c/7 Spaceship <a class="link" onclick="loadLexi('3c7grow')">Spawn</a></p>
+      <p>Growing Wing (Flying Wing) <a class="link" onclick="loadLexi('flyingwing')">Spawn</a></p>
+      <p>Snail (c/5) <a class="link" onclick="loadLexi('snail')">Spawn</a></p>
+      <p>Weekender (2c/7) <a class="link" onclick="loadLexi('weekender')">Spawn</a></p>
+      <p>c/4 <a class="link" onclick="loadLexi('c/4')">Spawn</a></p>
+      <p>c/5 Pulsar Pusher <a class="link" onclick="loadLexi('trafpush')">Spawn</a></p>
+      <p>c/6 <a class="link" onclick="loadLexi('c/6ship')">Spawn</a></p>
+      <p>c/7 (loafer) <a class="link" onclick="loadLexi('loafer')">Spawn</a></p>
+      <p>c/8d (walrus) <a class="link" onclick="loadLexi('c/8')">Spawn</a></p>
+      <p>c7 Wave Ship <a class="link" onclick="loadLexi('c7wave')">Spawn</a></p>
+      <p>3c/7 Ship <a class="link" onclick="loadLexi('3c/7')">Spawn</a></p>
+      <p>c/10 Ship <a class="link" onclick="loadLexi('c10ship')">Spawn</a></p>
+      <p>c/10 Ship 2 <a class="link" onclick="loadLexi('copperhead')">Spawn</a></p>
+      <p>2 Dragon Tagalong <a class="link" onclick="loadLexi('2drags')">Spawn</a></p>
+      <p>Mega Overweight Spaceship Escort <a class="link" onclick="loadLexi('megaOWSS')">Spawn</a></p>
+      <p>Blinker Spaceship (Infinitely Growing) <a class="link" onclick="loadLexi('blinkership')">Spawn</a></p>
+      <p>Adjustable Spaceship (p1136 here) <a class="link" onclick="loadLexi('ajss')">Spawn</a></p>
+      <p>Period 2c/6 Ships Collection <a class="link" onclick="loadLexi('p6ships')">Spawn</a></p>
+      <p>Period c/4 Ships Collection <a class="link" onclick="loadLexi('c4s')">Spawn</a></p>
+      <p>Glider Ships Collection <a class="link" onclick="loadLexi('unorthogonalShips')">Spawn</a></p>
+      <p>Glider Eater Eater <a class="link" onclick="loadLexi('glidereatereater')">Spawn</a></p>
+      <p>13-engine Cordership (8c/96) <a class="link" onclick="loadLexi('13engcorder')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Greyships</div>
-      <div class="collapsible-body">
-        <p>Greyships Collection <a class="link" onclick="loadLexi('greyships')">Spawn</a></p>
-        <p>Width 2 Chickenwire Ship <a class="link" onclick="loadLexi('chickenShip')">Spawn</a></p>
-        <p>Width 3 Chickenwire Ship <a class="link" onclick="loadLexi('chick3')">Spawn</a></p>
-        <p>Chicken Wire-To-Negative Ship <a class="link" onclick="loadLexi('thingyyy')">Spawn</a></p>
-        <p>Strange Negative Line Ship #1 <a class="link" onclick="loadLexi('negagar')">Spawn</a></p>
-        <p>Strange Negative Line Ship #2 <a class="link" onclick="loadLexi('negagar2')">Spawn</a></p>
-        <p>Big A-ship <a class="link" onclick="loadLexi('Aship')">Spawn</a></p>
-        <p>Big A-ship 2 <a class="link" onclick="loadLexi('Aship2')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Greyships</div>
+    <div class="collapsible-body">
+      <p>Greyships Collection <a class="link" onclick="loadLexi('greyships')">Spawn</a></p>
+      <p>Width 2 Chickenwire Ship <a class="link" onclick="loadLexi('chickenShip')">Spawn</a></p>
+      <p>Width 3 Chickenwire Ship <a class="link" onclick="loadLexi('chick3')">Spawn</a></p>
+      <p>Chicken Wire-To-Negative Ship <a class="link" onclick="loadLexi('thingyyy')">Spawn</a></p>
+      <p>Strange Negative Line Ship #1 <a class="link" onclick="loadLexi('negagar')">Spawn</a></p>
+      <p>Strange Negative Line Ship #2 <a class="link" onclick="loadLexi('negagar2')">Spawn</a></p>
+      <p>Big A-ship <a class="link" onclick="loadLexi('Aship')">Spawn</a></p>
+      <p>Big A-ship 2 <a class="link" onclick="loadLexi('Aship2')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Climber And Loop Ships</div>
-      <div class="collapsible-body">
-        <p>Leaf Bug 2a <a class="link" onclick="loadLexi('leafbug2a')">Spawn</a></p>
-        <p>Water Strider <a class="link" onclick="loadLexi('waterstrider')">Spawn</a></p>
-        <p>Caterpillar <a class="link" onclick="loadLexi('newship')">Spawn</a></p>
-        <p>Knightship Caterpillar (r1x) <a class="link" onclick="loadLexi('kshipcat')">Spawn</a></p>
-        <p>r2x <a class="link" onclick="loadLexi('r2x')">Spawn</a></p>
-        <p>Stentor <a class="link" onclick="loadLexi('stentor')">Spawn</a></p>
-        <p>Solifuge <a class="link" onclick="loadLexi('solifuge')">Spawn</a></p>
-        <p>Original Solifuge <a class="link" onclick="loadLexi('crawler1')">Spawn</a></p>
-        <p>Solifuge Descendant <a class="link" onclick="loadLexi('crawler2')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Climber And Loop Ships</div>
+    <div class="collapsible-body">
+      <p>Leaf Bug 2a <a class="link" onclick="loadLexi('leafbug2a')">Spawn</a></p>
+      <p>Water Strider <a class="link" onclick="loadLexi('waterstrider')">Spawn</a></p>
+      <p>Caterpillar <a class="link" onclick="loadLexi('newship')">Spawn</a></p>
+      <p>Knightship Caterpillar (r1x) <a class="link" onclick="loadLexi('kshipcat')">Spawn</a></p>
+      <p>r2x <a class="link" onclick="loadLexi('r2x')">Spawn</a></p>
+      <p>Stentor <a class="link" onclick="loadLexi('stentor')">Spawn</a></p>
+      <p>Solifuge <a class="link" onclick="loadLexi('solifuge')">Spawn</a></p>
+      <p>Original Solifuge <a class="link" onclick="loadLexi('crawler1')">Spawn</a></p>
+      <p>Solifuge Descendant <a class="link" onclick="loadLexi('crawler2')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Misc Ships</div>
-      <div class="collapsible-body">
-        <p>Orthogonal Antship <a class="link" onclick="loadLexi('antship')">Spawn</a></p>
-        <p>Un Orthogonal Antship <a class="link" onclick="loadLexi('antstretcher')">Spawn</a></p>
-        <p>Wickstretcher+Eater Ship (c/5) <a class="link" onclick="loadLexi('wsShip')">Spawn</a></p>
-        <p>Cordership-LWSS freeze tag <a class="link" onclick="loadLexi('cs-lwss-fr')">Spawn</a></p>
-        <p>Lineship <a class="link" onclick="loadLexi('lshipsmall')">Spawn</a></p>
-        <p>Lineship Extended <a class="link" onclick="loadLexi('lineshipExt')">Spawn</a></p>
-        <p>Wickship 2 <a class="link" onclick="loadLexi('wickship2')">Spawn</a></p>
-        <p>c/10 Non-Growing Puller Ship <a class="link" onclick="loadLexi('blinkpullerc10')">Spawn</a></p>
-        <p>Knightship <a class="link" onclick="loadLexi('knightship')">Spawn</a></p>
-        <p>Fleet Puller <a class="link" onclick="loadLexi('fleetpuller')">Spawn</a></p>
-        <p>Growing Pi Climber <a class="link" onclick="loadLexi('piclimber')">Spawn</a></p>
-        <p>Lightspeed p2 Wick Ship <a class="link" onclick="loadLexi('15')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Misc Ships</div>
+    <div class="collapsible-body">
+      <p>Orthogonal Antship <a class="link" onclick="loadLexi('antship')">Spawn</a></p>
+      <p>Un Orthogonal Antship <a class="link" onclick="loadLexi('antstretcher')">Spawn</a></p>
+      <p>Wickstretcher+Eater Ship (c/5) <a class="link" onclick="loadLexi('wsShip')">Spawn</a></p>
+      <p>Cordership-LWSS freeze tag <a class="link" onclick="loadLexi('cs-lwss-fr')">Spawn</a></p>
+      <p>Lineship <a class="link" onclick="loadLexi('lshipsmall')">Spawn</a></p>
+      <p>Lineship Extended <a class="link" onclick="loadLexi('lineshipExt')">Spawn</a></p>
+      <p>Wickship 2 <a class="link" onclick="loadLexi('wickship2')">Spawn</a></p>
+      <p>c/10 Non-Growing Puller Ship <a class="link" onclick="loadLexi('blinkpullerc10')">Spawn</a></p>
+      <p>Knightship <a class="link" onclick="loadLexi('knightship')">Spawn</a></p>
+      <p>Fleet Puller <a class="link" onclick="loadLexi('fleetpuller')">Spawn</a></p>
+      <p>Growing Pi Climber <a class="link" onclick="loadLexi('piclimber')">Spawn</a></p>
+      <p>Lightspeed p2 Wick Ship <a class="link" onclick="loadLexi('15')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Barges</div>
-      <div class="collapsible-body">
-        <p>Barge (extended) <a class="link" onclick="loadLexi('bargeExt')">Spawn</a></p>
-        <p>Barge 2 (extended) <a class="link" onclick="loadLexi('barge2ext')">Spawn</a></p>
-        <p>c/10 Barge <a class="link" onclick="loadLexi('c10barge')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Barges</div>
+    <div class="collapsible-body">
+      <p>Barge (extended) <a class="link" onclick="loadLexi('bargeExt')">Spawn</a></p>
+      <p>Barge 2 (extended) <a class="link" onclick="loadLexi('barge2ext')">Spawn</a></p>
+      <p>c/10 Barge <a class="link" onclick="loadLexi('c10barge')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Fillers</div>
-      <div class="collapsible-body">
-        <p>Space Filler <a class="link" onclick="loadLexi('infection')">Spawn</a></p>
-        <p>Half Filler <a class="link" onclick="loadLexi('halfFiller')">Spawn</a></p>
-        <p>Quartermax <a class="link" onclick="loadLexi('quart')">Spawn</a></p>
-        <p>Quartermax 2 <a class="link" onclick="loadLexi('qmax2')">Spawn</a></p>
-        <p>Space Filler Collision <a class="link" onclick="loadLexi('infectionCollision')">Spawn</a></p>
-        <p>Space Non-filler <a class="link" onclick="loadLexi('spaceNonfiller')">Spawn</a></p>
-        <p>Space Non-filler Collision <a class="link" onclick="loadLexi('spaceNonfCollision')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Fillers</div>
+    <div class="collapsible-body">
+      <p>Space Filler <a class="link" onclick="loadLexi('infection')">Spawn</a></p>
+      <p>Half Filler <a class="link" onclick="loadLexi('halfFiller')">Spawn</a></p>
+      <p>Quartermax <a class="link" onclick="loadLexi('quart')">Spawn</a></p>
+      <p>Quartermax 2 <a class="link" onclick="loadLexi('qmax2')">Spawn</a></p>
+      <p>Space Filler Collision <a class="link" onclick="loadLexi('infectionCollision')">Spawn</a></p>
+      <p>Space Non-filler <a class="link" onclick="loadLexi('spaceNonfiller')">Spawn</a></p>
+      <p>Space Non-filler Collision <a class="link" onclick="loadLexi('spaceNonfCollision')">Spawn</a></p>
+      <p>Antstretcher Based Nonfiller <a class="link" onclick="loadLexi('ant')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Growths</div>
-      <div class="collapsible-body">
-        <p>Log (t)^2 Growth <a class="link" onclick="loadLexi('logt2')">Spawn</a></p>
-        <p>Mosquito1 <a class="link" onclick="loadLexi('mosq1')">Spawn</a></p>
-        <p>Mosquito5 <a class="link" onclick="loadLexi('mosq5')">Spawn</a></p>
-        <p>Teeth <a class="link" onclick="loadLexi('teeth')">Spawn</a></p>
-        <p>Catacryst <a class="link" onclick="loadLexi('catacryst')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Growths</div>
+    <div class="collapsible-body">
+      <p>Log (t)^2 Growth <a class="link" onclick="loadLexi('logt2')">Spawn</a></p>
+      <p>Mosquito1 <a class="link" onclick="loadLexi('mosq1')">Spawn</a></p>
+      <p>Mosquito5 <a class="link" onclick="loadLexi('mosq5')">Spawn</a></p>
+      <p>Teeth <a class="link" onclick="loadLexi('teeth')">Spawn</a></p>
+      <p>Catacryst <a class="link" onclick="loadLexi('catacryst')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Rakes</div>
-      <div class="collapsible-body">
-        <p>Space Rake <a class="link" onclick="loadLexi('spacerake')">Spawn</a></p>
-        <p>c/2 Backrake <a class="link" onclick="loadLexi('back-rake')">Spawn</a></p>
-        <p>c/3 Backrake <a class="link" onclick="loadLexi('c3back')">Spawn</a></p>
-        <p>c/4 Backrake <a class="link" onclick="loadLexi('c4back')">Spawn</a></p>
-        <p>3-engine Cordership Gun/Rake <a class="link" onclick="loadLexi('3engCorder_gun')">Spawn</a></p>
-        <p>2c/5 Engineless Rake <a class="link" onclick="loadLexi('noengRake')">Spawn</a></p>
-        <p>MWSS Forward Rake <a class="link" onclick="loadLexi('forwardMWSSrake')">Spawn</a></p>
-        <p>Backwards Cordership Rake <a class="link" onclick="loadLexi('backwardcr')">Spawn</a></p>
-        <p>LWSS Cordership Rake <a class="link" onclick="loadLexi('lwsscr')">Spawn</a></p>
-        <p>Forwards Spaceship Rake <a class="link" onclick="loadLexi('spaceshipRake')">Spawn</a></p>
-        <p>Period 50 rake (cool) <a class="link" onclick="loadLexi('50rake')">Spawn</a></p>
-        <p>c/2 LWSS Rake <a class="link" onclick="loadLexi('50lwssrake')">Spawn</a></p>
-        <p>c/2 LWSS Backrake <a class="link" onclick="loadLexi('lwssback')">Spawn</a></p>
-        <p>c/4 Fuse Convoy <a class="link" onclick="loadLexi('fuseCarryer')">Spawn</a></p>
-        <p>Long Boat Backrake <a class="link" onclick="loadLexi('boatrake')">Spawn</a></p>
-        <p>Knightship Backrake <a class="link" onclick="loadLexi('kshiprake')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Rakes</div>
+    <div class="collapsible-body">
+      <p>Space Rake <a class="link" onclick="loadLexi('spacerake')">Spawn</a></p>
+      <p>c/2 Backrake <a class="link" onclick="loadLexi('back-rake')">Spawn</a></p>
+      <p>c/3 Backrake <a class="link" onclick="loadLexi('c3back')">Spawn</a></p>
+      <p>c/4o Backrake <a class="link" onclick="loadLexi('c4back')">Spawn</a></p>
+      <p>c/4d Backrake <a class="link" onclick="loadLexi('c4d')">Spawn</a></p>
+      <p>3-engine Cordership Gun/Rake <a class="link" onclick="loadLexi('3engCorder_gun')">Spawn</a></p>
+      <p>2c/5 Engineless Rake <a class="link" onclick="loadLexi('noengRake')">Spawn</a></p>
+      <p>Forwards Spaceship Rake <a class="link" onclick="loadLexi('spaceshipRake')">Spawn</a></p>
+      <p>Period 50 rake (cool) <a class="link" onclick="loadLexi('50rake')">Spawn</a></p>
+      <p>p20 LWSS Rake <a class="link" onclick="loadLexi('lwssrake2')">Spawn</a></p>
+      <p>p50 LWSS Rake <a class="link" onclick="loadLexi('50lwssrake')">Spawn</a></p>
+      <p>p64 LWSS Backrake <a class="link" onclick="loadLexi('lwssback')">Spawn</a></p>
+      <p>p20 MWSS Rake <a class="link" onclick="loadLexi('mwssrake')">Spawn</a></p>
+      <p>Forward LWSS+MWSS Rake <a class="link" onclick="loadLexi('forwardMWSSrake')">Spawn</a></p>
+      <p>c/2 HWSS Rake <a class="link" onclick="loadLexi('hwssrake')">Spawn</a></p>
+      <p>Long Boat Backrake <a class="link" onclick="loadLexi('boatrake')">Spawn</a></p>
+      <p>Cordership-Based Rake <a class="link" onclick="loadLexi('backwardcr')">Spawn</a></p>
+      <p>Cordership-Based LWSS Rake <a class="link" onclick="loadLexi('lwsscr')">Spawn</a></p>
+      <p>Cordership-Based LWSS Rake 2 <a class="link" onclick="loadLexi('fghj')">Spawn</a></p>
+      <p>Knightship-Based Backrake <a class="link" onclick="loadLexi('kshiprake')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Puffers</div>
-      <div class="collapsible-body">
-        <p>Blinker Puffer <a class="link" onclick="loadLexi('blinkerpuffer')">Spawn</a></p>
-        <p>Bi-Block Puffer <a class="link" onclick="loadLexi('bi-block-puffer')">Spawn</a></p>
-        <p>Fancier Bi-block Puffer <a class="link" onclick="loadLexi('blockPuffFancy')">Spawn</a></p>
-        <p>Bigger Bi Block (2 segments; adjustable) <a class="link" onclick="loadLexi('biggerbiblock')">Spawn</a></p>
-        <p>BBB Collision (starts and ends at 800 cells) <a class="link" onclick="loadLexi('bbbcol')">Spawn</a></p>
-        <p>Glider Eater Puffer <a class="link" onclick="loadLexi('gepuff')">Spawn</a></p>
-        <p>c/3 Puffer <a class="link" onclick="loadLexi('puff3')">Spawn</a></p>
-        <p>Slow Puffer 1 <a class="link" onclick="loadLexi('slowpuffer1')">Spawn</a></p>
-        <p>Slow Puffer 2 <a class="link" onclick="loadLexi('slowpuffer2')">Spawn</a></p>
-        <p>Diagonal Puffer <a class="link" onclick="loadLexi('diagPuff')">Spawn</a></p>
-        <p>Birthday Puffer <a class="link" onclick="loadLexi('bdaypuff')">Spawn</a></p>
-        <p>SuperStable Line Puffer <a class="link" onclick="loadLexi('sslinepuff')">Spawn</a></p>
-        <p>Unstable Line Puffer <a class="link" onclick="loadLexi('unstablepuff')">Spawn</a></p>
-        <p>Hershel Track Puffer <a class="link" onclick="loadLexi('htrackpuff')">Spawn</a></p>
-        <p>Beehive Puffer <a class="link" onclick="loadLexi('bhpuff')">Spawn</a></p>
-        <p>Puffer Train <a class="link" onclick="loadLexi('puffertrain')">Spawn</a></p>
-        <p>Wavy Block Puffer <a class="link" onclick="loadLexi('wavy')">Spawn</a></p>
-        <p>Unstable Puffer 2 <a class="link" onclick="loadLexi('rake2')">Spawn</a></p>
-        <p>Double Back Puffer <a class="link" onclick="loadLexi('pfbr')">Spawn</a></p>
-        <p>Out and forward puffer <a class="link" onclick="loadLexi('pforfr')">Spawn</a></p>
-        <p>Period 210 Puffer (cool) <a class="link" onclick="loadLexi('210puff')">Spawn</a></p>
-        <p>c/6d Puffer <a class="link" onclick="loadLexi('newpuffer')">Spawn</a></p>
-        <p>4c/8 Multi Block Puffer Wave <a class="link" onclick="loadLexi('multstretch')">Spawn</a></p>
-        <p>Glider-to-Block Puffer (cool) <a class="link" onclick="loadLexi('gtoblock')">Spawn</a></p>
-        <p>c/4d Octagon Puffer (BIG) <a class="link" onclick="loadLexi('octagonpuffer')">Spawn</a></p>
-        <p>c/2 Block Puffer <a class="link" onclick="loadLexi('fastblocker')">Spawn</a></p>
-        <p>Pony Express <a class="link" onclick="loadLexi('ponyexpress')">Spawn</a></p>
-        <p>Glider Train <a class="link" onclick="loadLexi('glidertrain')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Fuses</div>
+    <div class="collapsible-body">
+      <p>Pi Fuse Hassler <a class="link" onclick="loadLexi('pifuse')">Spawn</a></p>
+      <p>c/2 Fuse Convoy <a class="link" onclick="loadLexi('c2convoy')">Spawn</a></p>
+      <p>c/2 Fuse Convoy 2 <a class="link" onclick="loadLexi('c22')">Spawn</a></p>
+      <p>c/2 Fuse Convoy 3 <a class="link" onclick="loadLexi('c23')">Spawn</a></p>
+      <p>c/4 Fuse Convoy <a class="link" onclick="loadLexi('fuseCarryer')">Spawn</a></p>
+      <p>Diagonal Fuse Extender <a class="link" onclick="loadLexi('diagfuse')">Spawn</a></p>
+      <p>14c/65 Growing Fuse Extender <a class="link" onclick="loadLexi('idk6')">Spawn</a></p>
+      <p>Forward Glider Fuse <a class="link" onclick="loadLexi('fwglider')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Stretchers</div>
-      <div class="collapsible-body">
-        <p>c/4 Antstretcher <a class="link" onclick="loadLexi('wickstretcher')">Spawn</a></p>
-        <p>c/2 Wickstretcher <a class="link" onclick="loadLexi('c2wick')">Spawn</a></p>
-        <p>c/5 Wickstretcher <a class="link" onclick="loadLexi('c5wick')">Spawn</a></p>
-        <p>p2 Diagonal Wickstretcher <a class="link" onclick="loadLexi('p2wick')">Spawn</a></p>
-        <p>Diagonal Wickstretcher <a class="link" onclick="loadLexi('diagWickstr')">Spawn</a></p>
-        <p>c/5 Tubstretcher <a class="link" onclick="loadLexi('c/5tubstretcher')">Spawn</a></p>
-        <p>(c124b?) Tubstretcher 2 <a class="link" onclick="loadLexi('tubstretch2')">Spawn</a></p>
-        <p>Infinitely Extendable Tubstretcher <a class="link" onclick="loadLexi('tubstretchbig')">Spawn</a></p>
-        <p>Linestretcher <a class="link" onclick="loadLexi('line2')">Spawn</a></p>
-        <p>Linestretcher 2 (8c/96) <a class="link" onclick="loadLexi('linestretcher')">Spawn</a></p>
-        <p>Zigzag Stretcher <a class="link" onclick="loadLexi('zigzag-wickstretch')">Spawn</a></p>
-        <p>Simple Queen Bee Stretcher <a class="link" onclick="loadLexi('qbstretch2')">Spawn</a></p>
-        <p>Complex Queen Bee Stretcher <a class="link" onclick="loadLexi('qbstretch')">Spawn</a></p>
-        <p>2c/5 Greystretcher <a class="link" onclick="loadLexi('greystretch')">Spawn</a></p>
-        <p>c/5 Greystretcher <a class="link" onclick="loadLexi('greystretch2')">Spawn</a></p>
-        <p>c/4 Greystretcher<a class="link" onclick="loadLexi('greystretch3')">Spawn</a></p>
-        <p>"Width 3 chicken wire negative wick stretcher" <a class="link" onclick="loadLexi('chiken')">Spawn</a></p>
-        <p>c/2 Greystretcher <a class="link" onclick="loadLexi('c2grey')">Spawn</a></p>
-        <p>c/2 Double Snakestretcher <a class="link" onclick="loadLexi('snakestretch')">Spawn</a></p>
-        <p>OWSS Stretcher (legendary) <a class="link" onclick="loadLexi('owss')">Spawn</a></p>
-        <p>Barberpole Stretcher <a class="link" onclick="loadLexi('barbstretch')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Puffers</div>
+    <div class="collapsible-body">
+      <p>Blinker Puffer <a class="link" onclick="loadLexi('blinkerpuffer')">Spawn</a></p>
+      <p>Bi-Block Puffer <a class="link" onclick="loadLexi('bi-block-puffer')">Spawn</a></p>
+      <p>Fancier Bi-block Puffer <a class="link" onclick="loadLexi('blockPuffFancy')">Spawn</a></p>
+      <p>Bigger Bi Block (2 segments; adjustable) <a class="link" onclick="loadLexi('biggerbiblock')">Spawn</a></p>
+      <p>BBB Collision (starts and ends at 800 cells) <a class="link" onclick="loadLexi('bbbcol')">Spawn</a></p>
+      <p>Glider Eater Puffer <a class="link" onclick="loadLexi('gepuff')">Spawn</a></p>
+      <p>c/3 Puffer <a class="link" onclick="loadLexi('puff3')">Spawn</a></p>
+      <p>Slow Puffer 1 <a class="link" onclick="loadLexi('slowpuffer1')">Spawn</a></p>
+      <p>Slow Puffer 2 <a class="link" onclick="loadLexi('slowpuffer2')">Spawn</a></p>
+      <p>Diagonal Puffer <a class="link" onclick="loadLexi('diagPuff')">Spawn</a></p>
+      <p>Birthday Puffer <a class="link" onclick="loadLexi('bdaypuff')">Spawn</a></p>
+      <p>SuperStable Line Puffer <a class="link" onclick="loadLexi('sslinepuff')">Spawn</a></p>
+      <p>Unstable Line Puffer <a class="link" onclick="loadLexi('unstablepuff')">Spawn</a></p>
+      <p>Hershel Track Puffer <a class="link" onclick="loadLexi('htrackpuff')">Spawn</a></p>
+      <p>Beehive Puffer <a class="link" onclick="loadLexi('bhpuff')">Spawn</a></p>
+      <p>Puffer Train <a class="link" onclick="loadLexi('puffertrain')">Spawn</a></p>
+      <p>Wavy Block Puffer <a class="link" onclick="loadLexi('wavy')">Spawn</a></p>
+      <p>Wavy Block Puffer 2 <a class="link" onclick="loadLexi('wavy2')">Spawn</a></p>
+      <p>Unstable Puffer 2 <a class="link" onclick="loadLexi('rake2')">Spawn</a></p>
+      <p>Double Back Puffer <a class="link" onclick="loadLexi('pfbr')">Spawn</a></p>
+      <p>Out and forward puffer <a class="link" onclick="loadLexi('pforfr')">Spawn</a></p>
+      <p>Period 210 Puffer (cool) <a class="link" onclick="loadLexi('210puff')">Spawn</a></p>
+      <p>c/6d Puffer <a class="link" onclick="loadLexi('newpuffer')">Spawn</a></p>
+      <p>4c/8 Multi Block Puffer Wave <a class="link" onclick="loadLexi('multstretch')">Spawn</a></p>
+      <p>Glider-to-Block Puffer (cool) <a class="link" onclick="loadLexi('gtoblock')">Spawn</a></p>
+      <p>c/4d Octagon Puffer (BIG) <a class="link" onclick="loadLexi('octagonpuffer')">Spawn</a></p>
+      <p>c/2 Block Puffer <a class="link" onclick="loadLexi('fastblocker')">Spawn</a></p>
+      <p>Pony Express <a class="link" onclick="loadLexi('ponyexpress')">Spawn</a></p>
+      <p>Glider Train <a class="link" onclick="loadLexi('glidertrain')">Spawn</a></p>
+      <p>MWSS Pulsar Puffer <a class="link" onclick="loadLexi('pulsarpuff')">Spawn</a></p>
+      <p>Toad Puffer <a class="link" onclick="loadLexi('toad')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Breeders</div>
-      <div class="collapsible-body">
-        <p>Pufferfish Breeder <a class="link" onclick="loadLexi('puffBreeder')">Spawn</a></p>
-        <p>Pufferfish Breeder Climbers <a class="link" onclick="loadLexi('puffclimber')">Spawn</a></p>
-        <p>Hershel Track Breeder <a class="link" onclick="loadLexi('hbreeder')">Spawn</a></p>
-        <p>Hershel Track Puffer <a class="link" onclick="loadLexi('hpuffer')">Spawn</a></p>
-        <p>Rake Breeder <a class="link" onclick="loadLexi('rakebr')">Spawn</a></p>
-        <p>Rake Breeder 2 <a class="link" onclick="loadLexi('newrake')">Spawn</a></p>
-        <p>c/10s Rake Breeder <a class="link" onclick="loadLexi('movingrak')">Spawn</a></p>
-        <p>Slide Breeder (large) <a class="link" onclick="loadLexi('slide-breeder')">Spawn</a></p>
-        <p>LWSS Breeder <a class="link" onclick="loadLexi('lwssBreed')">Spawn</a></p>
-        <p>c/10 Block-Laying cship Breeder <a class="link" onclick="loadLexi('idk193')">Spawn</a></p>
-        <p>Double Glider Breeder <a class="link" onclick="loadLexi('dubbreed')">Spawn</a></p>
-        <p>Smallest Glider Breeder <a class="link" onclick="loadLexi('gggbreeder')">Spawn</a></p>
-        <p>Solifuge-Based Glider Breeder <a class="link" onclick="loadLexi('ggCam')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Stretchers</div>
+    <div class="collapsible-body">
+      <p>c/4 Antstretcher <a class="link" onclick="loadLexi('wickstretcher')">Spawn</a></p>
+      <p>c/2 Wickstretcher <a class="link" onclick="loadLexi('c2wick')">Spawn</a></p>
+      <p>c/2 Still Lifestretcher <a class="link" onclick="loadLexi('wow')">Spawn</a></p>
+      <p>c/3 Wickstretcher <a class="link" onclick="loadLexi('c3w')">Spawn</a></p>
+      <p>c/5 Wickstretcher <a class="link" onclick="loadLexi('c5wick')">Spawn</a></p>
+      <p>p2 Diagonal Wickstretcher <a class="link" onclick="loadLexi('p2wick')">Spawn</a></p>
+      <p>Diagonal Wickstretcher <a class="link" onclick="loadLexi('diagWickstr')">Spawn</a></p>
+      <p>c/5 Tubstretcher <a class="link" onclick="loadLexi('c/5tubstretcher')">Spawn</a></p>
+      <p>Tubstretcher 2 (p124)<a class="link" onclick="loadLexi('tubstretch2')">Spawn</a></p>
+      <p>Infinitely Extendable Tubstretcher <a class="link" onclick="loadLexi('tubstretchbig')">Spawn</a></p>
+      <p>c/4 Linestretcher with c/5 Eater <a class="link" onclick="loadLexi('line2')">Spawn</a></p>
+      <p>Linestretcher 2 (8c/96) <a class="link" onclick="loadLexi('linestretcher')">Spawn</a></p>
+      <p>Zigzag Stretcher <a class="link" onclick="loadLexi('zigzag-wickstretch')">Spawn</a></p>
+      <p>Simple Queen Bee Stretcher <a class="link" onclick="loadLexi('qbstretch2')">Spawn</a></p>
+      <p>Complex Queen Bee Stretcher <a class="link" onclick="loadLexi('qbstretch')">Spawn</a></p>
+      <p>2c/5 Greystretcher <a class="link" onclick="loadLexi('greystretch')">Spawn</a></p>
+      <p>c/5 Greystretcher <a class="link" onclick="loadLexi('greystretch2')">Spawn</a></p>
+      <p>c/4 Greystretcher<a class="link" onclick="loadLexi('greystretch3')">Spawn</a></p>
+      <p>"Width 3 chicken wire negative wick stretcher" <a class="link" onclick="loadLexi('chiken')">Spawn</a></p>
+      <p>c/2 Greystretcher <a class="link" onclick="loadLexi('c2grey')">Spawn</a></p>
+      <p>c/2 Double Snakestretcher <a class="link" onclick="loadLexi('snakestretch')">Spawn</a></p>
+      <p>OWSS Stretcher (legendary) <a class="link" onclick="loadLexi('owss')">Spawn</a></p>
+      <p>Fixed Barberpole Stretcher (p124) <a class="link" onclick="loadLexi('barbstretch')">Spawn</a></p>
+      <p>c/5 Barberpole Stretcher <a class="link" onclick="loadLexi('omg')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Spiral Growths</div>
-      <div class="collapsible-body">
-        <p>Spiral Growth Puffer <a class="link" onclick="loadLexi('sppuff')">Spawn</a></p>
-        <p>p256k Spiral Growth <a class="link" onclick="loadLexi('spiralGrowth1')">Spawn</a></p>
-        <p>p256k Spiral Growth But a Trapezoid <a class="link" onclick="loadLexi('iso')">Spawn</a></p>
-        <p>p60k Spiral Growth <a class="link" onclick="loadLexi('spiralGrowth2')">Spawn</a></p>
-        <p>p60k Spiral Growth But a Square <a class="link" onclick="loadLexi('square')">Spawn</a></p>
-        <p>p60k at Depth 5, gen 1,360,794 <a class="link" onclick="loadLexi('spirald5')">Spawn</a></p>
-        <p>p256k trapezoid at Depth 3, gen 3,428,417 <a class="link" onclick="loadLexi('scsg')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Breeders</div>
+    <div class="collapsible-body">
+      <p>Pufferfish Breeder <a class="link" onclick="loadLexi('puffBreeder')">Spawn</a></p>
+      <p>Pufferfish Breeder Climbers <a class="link" onclick="loadLexi('puffclimber')">Spawn</a></p>
+      <p>Hershel Track Breeder <a class="link" onclick="loadLexi('hbreeder')">Spawn</a></p>
+      <p>Hershel Track Puffer <a class="link" onclick="loadLexi('hpuffer')">Spawn</a></p>
+      <p>Rake Breeder <a class="link" onclick="loadLexi('rakebr')">Spawn</a></p>
+      <p>Rake Breeder 2 <a class="link" onclick="loadLexi('newrake')">Spawn</a></p>
+      <p>c/10s Rake Breeder <a class="link" onclick="loadLexi('movingrak')">Spawn</a></p>
+      <p>Slide Breeder (large) <a class="link" onclick="loadLexi('slide-breeder')">Spawn</a></p>
+      <p>LWSS Breeder <a class="link" onclick="loadLexi('lwssBreed')">Spawn</a></p>
+      <p>c/10 Block-Laying cship Breeder <a class="link" onclick="loadLexi('idk193')">Spawn</a></p>
+      <p>Double Glider Breeder <a class="link" onclick="loadLexi('dubbreed')">Spawn</a></p>
+      <p>Smallest Glider Breeder <a class="link" onclick="loadLexi('gggbreeder')">Spawn</a></p>
+      <p>Solifuge-Based Glider Breeder <a class="link" onclick="loadLexi('ggCam')">Spawn</a></p>
+      <p>Block-Laying SE Breeder <a class="link" onclick="loadLexi('blsepuffer')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Diehards</div>
-      <div class="collapsible-body">
-        <p>t658 Diehard <a class="link" onclick="loadLexi('die658')">Spawn</a></p>
-        <p>t2279 Diehard <a class="link" onclick="loadLexi('diehard4')">Spawn</a></p>
-        <p>t2474 Diehard <a class="link" onclick="loadLexi('diehard')">Spawn</a></p>
-        <p>t9044 Diehard <a class="link" onclick="loadLexi('diehard2')">Spawn</a></p>
-        <p>t14010 Diehard <a class="link" onclick="loadLexi('diehard3')">Spawn</a></p>
-        <p>t50716 Diehard <a class="link" onclick="loadLexi('diehard5')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Spiral Growths</div>
+    <div class="collapsible-body">
+      <p>Spiral Growth Puffer <a class="link" onclick="loadLexi('sppuff')">Spawn</a></p>
+      <p>p256k Spiral Growth <a class="link" onclick="loadLexi('spiralGrowth1')">Spawn</a></p>
+      <p>p256k Spiral Growth But a Trapezoid <a class="link" onclick="loadLexi('iso')">Spawn</a></p>
+      <p>p60k Spiral Growth <a class="link" onclick="loadLexi('spiralGrowth2')">Spawn</a></p>
+      <p>p60k Spiral Growth But a Square <a class="link" onclick="loadLexi('square')">Spawn</a></p>
+      <p>p60k at Depth 5, gen 1,360,794 <a class="link" onclick="loadLexi('spirald5')">Spawn</a></p>
+      <p>p256k trapezoid at Depth 3, gen 3,428,417 <a class="link" onclick="loadLexi('trap3')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Guntrues</div>
-      <div class="collapsible-body">
-        <p>p14 <a class="link" onclick="loadLexi('truep14')">Spawn</a></p>
-        <p>p15 <a class="link" onclick="loadLexi('p15gun')">Spawn</a></p>
-        <p>p16 <a class="link" onclick="loadLexi('p16gun')">Spawn</a></p>
-        <p>p18 <a class="link" onclick="loadLexi('p18gun')">Spawn</a></p>
-        <p>p20 <a class="link" onclick="loadLexi('p20GG')">Spawn</a></p>
-        <p>p21 <a class="link" onclick="loadLexi('p21gun')">Spawn</a></p>
-        <p>p22 <a class="link" onclick="loadLexi('p22gun')">Spawn</a></p>
-        <p>p24 <a class="link" onclick="loadLexi('p24gun')">Spawn</a></p>
-        <p>p25 <a class="link" onclick="loadLexi('p25gun')">Spawn</a></p>
-        <p>p27 <a class="link" onclick="loadLexi('27gun')">Spawn</a></p>
-        <p>p28 <a class="link" onclick="loadLexi('28gun')">Spawn</a></p>
-        <p>p30 <a class="link" onclick="loadLexi('gliderGun1')">Spawn</a></p>
-        <p>p32 <a class="link" onclick="loadLexi('32')">Spawn</a></p>
-        <p>p33 <a class="link" onclick="loadLexi('33')">Spawn</a></p>
-        <p>p34 <a class="link" onclick="loadLexi('34')">Spawn</a></p>
-        <p>p35 <a class="link" onclick="loadLexi('35')">Spawn</a></p>
-        <p>p36 <a class="link" onclick="loadLexi('36')">Spawn</a></p>
-        <p>p37 <a class="link" onclick="loadLexi('37')">Spawn</a></p>
-        <p>p38 <a class="link" onclick="loadLexi('38')">Spawn</a></p>
-        <p>p39 <a class="link" onclick="loadLexi('p39gun')">Spawn</a></p>
-        <p>p40 <a class="link" onclick="loadLexi('40')">Spawn</a></p>
-        <p>p41 <a class="link" onclick="loadLexi('41')">Spawn</a></p>
-        <p>p44 <a class="link" onclick="loadLexi('44')">Spawn</a></p>
-        <p>p46 <a class="link" onclick="loadLexi('twinbees_shuttlepair')">Spawn</a></p>
-        <p>p124 <a class="link" onclick="loadLexi('124')">Spawn</a></p>
-        <p>p148 <a class="link" onclick="loadLexi('148')">Spawn</a></p>
-        <p>p165 <a class="link" onclick="loadLexi('165gun')">Spawn</a></p>
-        <p>p178 <a class="link" onclick="loadLexi('178')">Spawn</a></p>
-        <p>p246 <a class="link" onclick="loadLexi('246')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Diehards</div>
+    <div class="collapsible-body">
+      <p>t658 Diehard <a class="link" onclick="loadLexi('die658')">Spawn</a></p>
+      <p>t2279 Diehard <a class="link" onclick="loadLexi('diehard4')">Spawn</a></p>
+      <p>t2474 Diehard <a class="link" onclick="loadLexi('diehard')">Spawn</a></p>
+      <p>t9044 Diehard <a class="link" onclick="loadLexi('diehard2')">Spawn</a></p>
+      <p>t14010 Diehard <a class="link" onclick="loadLexi('diehard3')">Spawn</a></p>
+      <p>t50716 Diehard <a class="link" onclick="loadLexi('diehard5')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Misc Glider Guns</div>
-      <div class="collapsible-body">
-        <p>Pseudo p14 Glider <a class="link" onclick="loadLexi('pseudo14GG')">Spawn</a></p>
-        <p>Simkin Glider (p120) <a class="link" onclick="loadLexi('simkingun')">Spawn</a></p>
-        <p>B52 Bomber (p104 double gun) <a class="link" onclick="loadLexi('b52-bomber')">Spawn</a></p>
-        <p>Double Glider (p46) <a class="link" onclick="loadLexi('doublebarrel')">Spawn</a></p>
-        <p>Gunstar (p216) <a class="link" onclick="loadLexi('gunstar')">Spawn</a></p>
-        <p>4 Direction Glider (p256) <a class="link" onclick="loadLexi('omnigun')">Spawn</a></p>
-        <p>P ~15000 Glider <a class="link" onclick="loadLexi('idk15')">Spawn</a></p>
-        <p>Crystallization And Decay Based (p4900 ish) <a class="link" onclick="loadLexi('idk9')">Spawn</a></p>
-        <p>Slowest Glider (p103079214841) <a class="link" onclick="loadLexi('wrGlider')">Spawn</a></p>
-        <p>Slide <a class="link" onclick="loadLexi('slideGun')">Spawn</a></p>
-        <p>Switch-Based Slide <a class="link" onclick="loadLexi('tetheredrake')">Spawn</a></p>
-        <p>Double Slide <a class="link" onclick="loadLexi('doubleslide')">Spawn</a></p>
-        <p>Slide With Beehive <a class="link" onclick="loadLexi('slide3')">Spawn</a></p>
-        <p>Side-By-Side Glider (vacuum) <a class="link" onclick="loadLexi('vacuumGun')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header"><span style="font-size: 10px;">(interesting)</span> Guntrues</div>
+    <div class="collapsible-body">
+      <p>p14 <a class="link" onclick="loadLexi('truep14')">Spawn</a></p>
+      <p>p15 <a class="link" onclick="loadLexi('p15gun')">Spawn</a></p>
+      <p>p16 <a class="link" onclick="loadLexi('p16gun')">Spawn</a></p>
+      <p>p18 <a class="link" onclick="loadLexi('p18gun')">Spawn</a></p>
+      <p>p20 <a class="link" onclick="loadLexi('p20GG')">Spawn</a></p>
+      <p>p21 <a class="link" onclick="loadLexi('p21gun')">Spawn</a></p>
+      <p>p22 <a class="link" onclick="loadLexi('p22gun')">Spawn</a></p>
+      <p>p24 <a class="link" onclick="loadLexi('p24gun')">Spawn</a></p>
+      <p>p25 <a class="link" onclick="loadLexi('p25gun')">Spawn</a></p>
+      <p>p27 <a class="link" onclick="loadLexi('27gun')">Spawn</a></p>
+      <p>p28 <a class="link" onclick="loadLexi('28gun')">Spawn</a></p>
+      <p>p30 <a class="link" onclick="loadLexi('gliderGun1')">Spawn</a></p>
+      <p>p32 <a class="link" onclick="loadLexi('32')">Spawn</a></p>
+      <p>p33 <a class="link" onclick="loadLexi('33')">Spawn</a></p>
+      <p>p34 <a class="link" onclick="loadLexi('34')">Spawn</a></p>
+      <p>p35 <a class="link" onclick="loadLexi('35')">Spawn</a></p>
+      <p>p36 <a class="link" onclick="loadLexi('36')">Spawn</a></p>
+      <p>p37 <a class="link" onclick="loadLexi('37')">Spawn</a></p>
+      <p>p38 <a class="link" onclick="loadLexi('38')">Spawn</a></p>
+      <p>p39 <a class="link" onclick="loadLexi('p39gun')">Spawn</a></p>
+      <p>p40 <a class="link" onclick="loadLexi('40')">Spawn</a></p>
+      <p>p41 <a class="link" onclick="loadLexi('41')">Spawn</a></p>
+      <p>p44 <a class="link" onclick="loadLexi('44')">Spawn</a></p>
+      <p>p46 <a class="link" onclick="loadLexi('twinbees_shuttlepair')">Spawn</a></p>
+      <p>p124 <a class="link" onclick="loadLexi('124')">Spawn</a></p>
+      <p>p140 <a class="link" onclick="loadLexi('140')">Spawn</a></p>
+      <p>p148 <a class="link" onclick="loadLexi('148')">Spawn</a></p>
+      <p>p165 <a class="link" onclick="loadLexi('165gun')">Spawn</a></p>
+      <p>p178 <a class="link" onclick="loadLexi('178')">Spawn</a></p>
+      <p>p246 <a class="link" onclick="loadLexi('246')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Spaceship Guns</div>
-      <div class="collapsible-body">
-        <p>LWSS p30 <a class="link" onclick="loadLexi('lwssGun')">Spawn</a></p>
-        <p>LWSS Gliderless p46 <a class="link" onclick="loadLexi('lwssGun2')">Spawn</a></p>
-        <p>LWSS Gliderless 2 p44 <a class="link" onclick="loadLexi('lwssGun3')">Spawn</a></p>
-        <p>MWSS p44 <a class="link" onclick="loadLexi('p44MWSSgun')">Spawn</a></p>
-        <p>MWSS p46 <a class="link" onclick="loadLexi('p58mwssGun')">Spawn</a></p>
-        <p>MWSS p80 <a class="link" onclick="loadLexi('newmwss')">Spawn</a></p>
-        <p>MWSS pseudo p30 <a class="link" onclick="loadLexi('mwssg3')">Spawn</a></p>
-        <p>MWSS Slide p878 <a class="link" onclick="loadLexi('mwssslide')">Spawn</a></p>
-        <p>HWSS p30 <a class="link" onclick="loadLexi('hwssGun2')">Spawn</a></p>
-        <p>HWSS p80 <a class="link" onclick="loadLexi('hwssgun')">Spawn</a></p>
-        <p>Space Rake Gun <a class="link" onclick="loadLexi('spaceRakeGun')">Spawn</a></p>
-        <p>Blinker Ship <a class="link" onclick="loadLexi('bsgun')">Spawn</a></p>
-        <p>Sidecar <a class="link" onclick="loadLexi('sideCarGun')">Spawn</a></p>
-        <p>Half On HWSS <a class="link" onclick="loadLexi('idk7')">Spawn</a></p>
-        <p>Loafer <a  class="link" onclick="loadLexi('loafergun')">Spawn</a></p>
-        <p>Faster Loafer <a  class="link" onclick="loadLexi('fastloafgun')">Spawn</a></p>
-        <p>p240 25P3H1V0.1 <a  class="link" onclick="loadLexi('idk8')">Spawn</a></p>
-        <p>Wide c2 Ship <a  class="link" onclick="loadLexi('idk4')">Spawn</a></p>
-        <p>Big A  (p144) <a class="link" onclick="loadLexi('bigagun')">Spawn</a></p>
-        <p>P690 300x300 Weekender <a  class="link" onclick="loadLexi('smallweek')">Spawn</a></p>
-        <p>B29 (spaceship)  (p148) <a class="link" onclick="loadLexi('b29g')">Spawn</a></p>
-        <p>Fireship <a   class="link" onclick="loadLexi('c10gun')">Spawn</a></p>
-        <p>Copperhead <a  class="link" onclick="loadLexi('copgun')">Spawn</a></p>
-        <p>2-Engine Cordership <a  class="link" onclick="loadLexi('cordgun')">Spawn</a></p>
-        <p>Dart <a class="link" onclick="loadLexi('dartgun')">Spawn</a></p>
-        <p>P444 Weekender <a class="link" onclick="loadLexi('idk5')">Spawn</a></p>
-        <p>Lobster <a class="link" onclick="loadLexi('lobgun')">Spawn</a></p>
-        <p>Spaceship (p416) <a class="link" onclick="loadLexi('spaceshipgun1')">Spawn</a></p>
-        <p>6-engine Cordership <a class="link" onclick="loadLexi('6engcordgun')">Spawn</a></p>
-        <p>7-engine Cordership V <a class="link" onclick="loadLexi('7engCSgun')">Spawn</a></p>
-        <p>"Infinite Corderships" <a class="link" onclick="loadLexi('infinitecorderships')">Spawn</a></p>
-        <p>Glider Feed Tape-Based Cordership <a class="link" onclick="loadLexi('datacord')">Spawn</a></p>
-        <p>Smaller Spaceship1 (p690) <a class="link" onclick="loadLexi('shipgunidk')">Spawn</a></p>
-        <p>Very Slow Diagonal Spaceship <a class="link" onclick="loadLexi('idkgun')">Spawn</a></p>
-        <p>Solifuge (p8064) <a class="link" onclick="loadLexi('soligun')">Spawn</a></p>
-        <p>Spider (p2619, 256k cells) <a class="link" onclick="loadLexi('spidergun')">Spawn</a></p>
-        <p>p1000 74p2h1v0 With Attachment <a class="link" onclick="loadLexi('idk3')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Misc Glider Guns</div>
+    <div class="collapsible-body">
+      <p>Pseudo p14 Glider <a class="link" onclick="loadLexi('pseudo14GG')">Spawn</a></p>
+      <p>Simkin Glider (p120) <a class="link" onclick="loadLexi('simkingun')">Spawn</a></p>
+      <p>B52 Bomber (p104 double gun) <a class="link" onclick="loadLexi('b52-bomber')">Spawn</a></p>
+      <p>Double Glider (p46) <a class="link" onclick="loadLexi('doublebarrel')">Spawn</a></p>
+      <p>Gunstar (p216) <a class="link" onclick="loadLexi('gunstar')">Spawn</a></p>
+      <p>4 Direction Glider (p256) <a class="link" onclick="loadLexi('omnigun')">Spawn</a></p>
+      <p>P ~15000 Glider <a class="link" onclick="loadLexi('idk15')">Spawn</a></p>
+      <p>Crystallization And Decay Based (p4900 ish) <a class="link" onclick="loadLexi('idk9')">Spawn</a></p>
+      <p>Slowest Glider (p103079214841) <a class="link" onclick="loadLexi('wrGlider')">Spawn</a></p>
+      <p>Slide <a class="link" onclick="loadLexi('slideGun')">Spawn</a></p>
+      <p>Switch-Based Slide <a class="link" onclick="loadLexi('tetheredrake')">Spawn</a></p>
+      <p>Double Slide <a class="link" onclick="loadLexi('doubleslide')">Spawn</a></p>
+      <p>Slide With Beehive <a class="link" onclick="loadLexi('slide3')">Spawn</a></p>
+      <p>Side-By-Side Glider (vacuum) <a class="link" onclick="loadLexi('vacuumGun')">Spawn</a></p>
+      <p>Square Root Gun <a class="link" onclick="loadLexi('sqrtgun')">Spawn</a></p>
+      <p>Triple Salvo Gun <a class="link" onclick="loadLexi('triple')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Gliderless Guns</div>
-      <div class="collapsible-body">
-        <p>Gliderless Loafer <a class="link" onclick="loadLexi('nogloafer')">Spawn</a></p>
-        <p>Gliderless 2-Eng Cordership <a class="link" onclick="loadLexi('nogcord')">Spawn</a></p>
-        <p>Gliderless LWSS on MWSS 3 <a class="link" onclick="loadLexi('lonw')">Spawn</a></p>
-        <p>Gliderless MWSS on MWSS 1 <a class="link" onclick="loadLexi('mwssonmwss')">Spawn</a></p>
-        <p>Gliderless Coeship <a class="link" onclick="loadLexi('coeshipGun')">Spawn</a></p>
-        <p>Gliderless LWSS Slide (p188) <a class="link" onclick="loadLexi('slidelwss')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">XWSS Guns</div>
+    <div class="collapsible-body">
+      <p>LWSS p30 <a class="link" onclick="loadLexi('lwssGun')">Spawn</a></p>
+      <p>LWSS Gliderless p46 <a class="link" onclick="loadLexi('lwssGun2')">Spawn</a></p>
+      <p>LWSS Gliderless 2 p44 <a class="link" onclick="loadLexi('lwssGun3')">Spawn</a></p>
+      <p>MWSS p44 <a class="link" onclick="loadLexi('p44MWSSgun')">Spawn</a></p>
+      <p>MWSS p46 <a class="link" onclick="loadLexi('p58mwssGun')">Spawn</a></p>
+      <p>MWSS p80 <a class="link" onclick="loadLexi('newmwss')">Spawn</a></p>
+      <p>MWSS p180 <a class="link" onclick="loadLexi('180mwss')">Spawn</a></p>
+      <p>MWSS p360 <a class="link" onclick="loadLexi('p360m')">Spawn</a></p>
+      <p>MWSS pseudo p30 <a class="link" onclick="loadLexi('mwssg3')">Spawn</a></p>
+      <p>MWSS Slide p878 <a class="link" onclick="loadLexi('mwssslide')">Spawn</a></p>
+      <p>HWSS p30 <a class="link" onclick="loadLexi('hwssGun2')">Spawn</a></p>
+      <p>HWSS p45 <a class="link" onclick="loadLexi('45')">Spawn</a></p>
+      <p>HWSS p80 <a class="link" onclick="loadLexi('hwssgun')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Very Large Patterns</div>
-      <div class="collapsible-body">
-        <p>All Oscillators (part 1) <a class="link" onclick="loadLexi('allosci1')">Spawn</a></p>
-        <p>All Oscillators (part 2) <a class="link" onclick="loadLexi('allosci2')">Spawn</a></p>
-        <p>High Speed Telegraph <a class="link" onclick="loadLexi('telegraph')">Spawn</a></p>
-        <p>Digital Clock (300k pix) <a class="link" onclick="loadLexi('clock')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Spaceship Guns</div>
+    <div class="collapsible-body">
+      <p>Space Rake Gun <a class="link" onclick="loadLexi('spaceRakeGun')">Spawn</a></p>
+      <p>Blinker Ship <a class="link" onclick="loadLexi('bsgun')">Spawn</a></p>
+      <p>Sidecar <a class="link" onclick="loadLexi('sideCarGun')">Spawn</a></p>
+      <p>Coeship <a class="link" onclick="loadLexi('coegun')">Spawn</a></p>
+      <p>Half On HWSS <a class="link" onclick="loadLexi('idk7')">Spawn</a></p>
+      <p>Loafer <a  class="link" onclick="loadLexi('loafergun')">Spawn</a></p>
+      <p>Faster Loafer <a  class="link" onclick="loadLexi('fastloafgun')">Spawn</a></p>
+      <p>p240 25P3H1V0.1 <a  class="link" onclick="loadLexi('idk8')">Spawn</a></p>
+      <p>Wide c2 Ship <a  class="link" onclick="loadLexi('idk4')">Spawn</a></p>
+      <p>Big A  (p144) <a class="link" onclick="loadLexi('bigagun')">Spawn</a></p>
+      <p>P690 300x300 Weekender <a  class="link" onclick="loadLexi('smallweek')">Spawn</a></p>
+      <p>B29 (spaceship)  (p148) <a class="link" onclick="loadLexi('b29g')">Spawn</a></p>
+      <p>Fireship <a   class="link" onclick="loadLexi('c10gun')">Spawn</a></p>
+      <p>Copperhead <a  class="link" onclick="loadLexi('copgun')">Spawn</a></p>
+      <p>2-Engine Cordership <a  class="link" onclick="loadLexi('cordgun')">Spawn</a></p>
+      <p>Dart <a class="link" onclick="loadLexi('dartgun')">Spawn</a></p>
+      <p>P444 Weekender <a class="link" onclick="loadLexi('idk5')">Spawn</a></p>
+      <p>Lobster <a class="link" onclick="loadLexi('lobgun')">Spawn</a></p>
+      <p>Spaceship (p416) <a class="link" onclick="loadLexi('spaceshipgun1')">Spawn</a></p>
+      <p>6-engine Cordership <a class="link" onclick="loadLexi('6engcordgun')">Spawn</a></p>
+      <p>7-engine Cordership V <a class="link" onclick="loadLexi('7engCSgun')">Spawn</a></p>
+      <p>"Infinite Corderships" <a class="link" onclick="loadLexi('infinitecorderships')">Spawn</a></p>
+      <p>Glider Feed Tape-Based Cordership <a class="link" onclick="loadLexi('datacord')">Spawn</a></p>
+      <p>Smaller Spaceship1 (p690) <a class="link" onclick="loadLexi('shipgunidk')">Spawn</a></p>
+      <p>Very Slow Diagonal Spaceship <a class="link" onclick="loadLexi('idkgun')">Spawn</a></p>
+      <p>Solifuge (p8064) <a class="link" onclick="loadLexi('soligun')">Spawn</a></p>
+      <p>Spider (p2619, 256k cells) <a class="link" onclick="loadLexi('spidergun')">Spawn</a></p>
+      <p>p1000 74p2h1v0 With Attachment <a class="link" onclick="loadLexi('idk3')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Demonoids and Caterpillars</div>
-      <div class="collapsible-body">
-        <p>Slowsilver Demonoid (MASSIVE AND SLOW) <a class="link" onclick="loadLexi('slowsilver')">Spawn</a></p>
-        <p>Merger Based Demonoid <a class="link" onclick="loadLexi('test')">Spawn</a></p>
-        <p>"The LifeViewer Size Demonoid!" <a class="link" onclick="loadLexi('demonoid2')">Spawn</a></p>
-        <p>Four Digit Demonoid <a class="link" onclick="loadLexi('64noid')">Spawn</a></p>
-        <p>Flamingoship <a class="link" onclick="loadLexi('flamingo')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Gliderless Guns</div>
+    <div class="collapsible-body">
+      <p>Gliderless Loafer <a class="link" onclick="loadLexi('nogloafer')">Spawn</a></p>
+      <p>Gliderless 2-Eng Cordership <a class="link" onclick="loadLexi('nogcord')">Spawn</a></p>
+      <p>Gliderless LWSS on MWSS 3 <a class="link" onclick="loadLexi('lonw')">Spawn</a></p>
+      <p>Gliderless MWSS on MWSS 1 <a class="link" onclick="loadLexi('mwssonmwss')">Spawn</a></p>
+      <p>Gliderless Coeship <a class="link" onclick="loadLexi('coeshipGun')">Spawn</a></p>
+      <p>Gliderless LWSS Slide (p188) <a class="link" onclick="loadLexi('slidelwss')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Synthesis</div>
-      <div class="collapsible-body">
-        <p>Crabstretcher <a class="link" onclick="loadLexi('crabsynth')">Spawn</a></p>
-        <p>Canada Greyship <a class="link" onclick="loadLexi('canadasynth')">Spawn</a></p>
-        <p>Pinwheel <a class="link" onclick="loadLexi('pinwheelsynth')">Spawn</a></p>
-        <p>c/2 Ships <a class="link" onclick="loadLexi('c2synths')">Spawn</a></p>
-        <p>Spaceships <a class="link" onclick="loadLexi('spaceships')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Very Large Patterns</div>
+    <div class="collapsible-body">
+      <p>All Oscillators (part 1) <a class="link" onclick="loadLexi('allosci1')">Spawn</a></p>
+      <p>All Oscillators (part 2) <a class="link" onclick="loadLexi('allosci2')">Spawn</a></p>
+      <p>High Speed Telegraph <a class="link" onclick="loadLexi('telegraph')">Spawn</a></p>
+      <p>Digital Clock (300k pix) <a class="link" onclick="loadLexi('clock')">Spawn</a></p>
     </div>
-    <div class="collapsible-block">
-      <div class="collapsible-header">Miscellaneous</div>
-      <div class="collapsible-body">
-        <p>Otismo's 2023 Exploratorium <a class="link" onclick="loadLexi('explore2023')">Spawn</a></p>
-        <p>12 Glider Creator <a class="link" onclick="loadLexi('12spawn')">Spawn</a></p>
-        <p>Trombone Slide <a class="link" onclick="loadLexi('tromboneSlide')">Spawn</a></p>
-        <p>Bobsled Run Revised <a class="link" onclick="loadLexi('bobsled')">Spawn</a></p>
-        <p>Glider Eater <a class="link" onclick="loadLexi('glidereater')">Spawn</a></p>
-        <p>Glider Racetrack (p46) <a class="link" onclick="loadLexi('racetrack')">Spawn</a></p>
-        <p>Diagonal Fuse <a class="link" onclick="loadLexi('diagfuse')">Spawn</a></p>
-        <p>Tiniest Infinite (Block Laying Switch Engine Synth) <a class="link" onclick="loadLexi('corderShip2')">Spawn</a></p>
-        <p>Tiniest LWSS Starter <a class="link" onclick="loadLexi('tiniest2')">Spawn</a></p>
-        <p>Lightspeed Bubble <a class="link" onclick="loadLexi('LightspeedBubble')">Spawn</a></p>
-        <p>Glider Advancer (pushes by 60ticks) <a class="link" onclick="loadLexi('advancer')">Spawn</a></p>
-        <p>Sawtooth 177 <a class="link" onclick="loadLexi('sawtooth177')">Spawn</a></p>
-        <p>Sawtooth x3 <a class="link" onclick="loadLexi('sawtooth3')">Spawn</a></p>
-        <p>Quadratic Pusher <a class="link" onclick="loadLexi('quadpush')">Spawn</a></p>
-        <p>Elbow Ladder 1 <a class="link" onclick="loadLexi('elbow1')">Spawn</a></p>
-        <p>Elbow Ladder 2 <a class="link" onclick="loadLexi('elbow2')">Spawn</a></p>
-        <p>Conga Line Switch Engine Extender <a class="link" onclick="loadLexi('congaline')">Spawn</a></p>
-        <p>Broken Lines <a class="link" onclick="loadLexi('brokenlines')">Spawn</a></p>
-        <p>Blockstacker <a class="link" onclick="loadLexi('blockstacker')">Spawn</a></p>
-        <p>Buff guy with hat synthesis (made by me) <a class="link" onclick="loadLexi('buffguywithhatsynth')">Spawn</a></p>
-        <p>Thank You <a class="link" onclick="loadLexi('thankyou')">(Spawn)</a></p>
-        <p>Kickback Chain <a class="link" onclick="loadLexi('kickbackchain')">(Spawn)</a></p>
-        <p>Kickback Chain Static <a class="link" onclick="loadLexi('asin')">(Spawn)</a></p>
-        <p>Bulldozer <a class="link" onclick="loadLexi('bulldozerLol')">(Spawn)</a></p>
-        <p>Legendary Partial Wick <a class="link" onclick="loadLexi('partialwick')">(Spawn)</a></p>
-        <p>Line Crosser <a class="link" onclick="loadLexi('linecrosser')">(Spawn)</a></p>
-        <p>Double Line Crosser <a class="link" onclick="loadLexi('doubleLine')">(Spawn)</a></p>
-        <p>Glider Tripwire <a class="link" onclick="loadLexi('gliderDetecter')">Spawn</a></p>
-        <p>Fermat Primes Computer <a class="link" onclick="loadLexi('fermatprimes')">Spawn</a></p>
-        <p>Glider to 2EC Converter <a class="link" onclick="loadLexi('glider2ec')">Spawn</a></p>
-        <p>14c/65 Growing Fuse Extender <a class="link" onclick="loadLexi('idk6')">Spawn</a></p>
-        <p>Turing Machine <a class="link" onclick="loadLexi('tmachine')">Spawn</a></p>
-        <p>Cambrian Explosion <a class="link" onclick="loadLexi('shtshow')">Spawn</a></p>
-        <p>Growing Pi Waveship (87k) <a class="link" onclick="loadLexi('growingPiwaveship')">Spawn</a></p>
-        <p>Loafers made of Loafers <a class="link" onclick="loadLexi('loaferception')">Spawn</a></p>
-        <p>Gliders made of LWSS <a class="link" onclick="loadLexi('gliderception')">Spawn</a></p>
-        <p>Solifuge Eater <a class="link" onclick="loadLexi('solifugeeat')">Spawn</a></p>
-        <p>Sir Robin Eater <a class="link" onclick="loadLexi('knighteater')">Spawn</a></p>
-        <p>Spiral Snarkstretcher <a class="link" onclick="loadLexi('snarkstretcher')">Spawn</a></p>
-      </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Demonoids and Caterpillars</div>
+    <div class="collapsible-body">
+      <p>Slowsilver Demonoid (MASSIVE AND SLOW) <a class="link" onclick="loadLexi('slowsilver')">Spawn</a></p>
+      <p>Merger Based Demonoid <a class="link" onclick="loadLexi('test')">Spawn</a></p>
+      <p>"The LifeViewer Size Demonoid!" <a class="link" onclick="loadLexi('demonoid2')">Spawn</a></p>
+      <p>Four Digit Demonoid <a class="link" onclick="loadLexi('64noid')">Spawn</a></p>
+      <p>Flamingoship <a class="link" onclick="loadLexi('flamingo')">Spawn</a></p>
+    </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Synthesis</div>
+    <div class="collapsible-body">
+      <p>Crabstretcher <a class="link" onclick="loadLexi('crabsynth')">Spawn</a></p>
+      <p>Canada Greyship <a class="link" onclick="loadLexi('canadasynth')">Spawn</a></p>
+      <p>Pinwheel <a class="link" onclick="loadLexi('pinwheelsynth')">Spawn</a></p>
+      <p>c/2 Ships <a class="link" onclick="loadLexi('c2synths')">Spawn</a></p>
+      <p>Spaceships <a class="link" onclick="loadLexi('spaceships')">Spawn</a></p>
+    </div>
+  </div>
+  <div class="collapsible-block">
+    <div class="collapsible-header">Miscellaneous</div>
+    <div class="collapsible-body">
+      <p>Otismo's 2023 Exploratorium <a class="link" onclick="loadLexi('explore2023')">Spawn</a></p>
+      <p>12 Glider Creator <a class="link" onclick="loadLexi('12spawn')">Spawn</a></p>
+      <p>Trombone Slide <a class="link" onclick="loadLexi('tromboneSlide')">Spawn</a></p>
+      <p>Bobsled Run Revised <a class="link" onclick="loadLexi('bobsled')">Spawn</a></p>
+      <p>Glider Eater <a class="link" onclick="loadLexi('glidereater')">Spawn</a></p>
+      <p>Glider Racetrack (p46) <a class="link" onclick="loadLexi('racetrack')">Spawn</a></p>
+      <p>Tiniest Infinite (Block Laying Switch Engine Synth) <a class="link" onclick="loadLexi('corderShip2')">Spawn</a></p>
+      <p>Tiniest LWSS Starter <a class="link" onclick="loadLexi('tiniest2')">Spawn</a></p>
+      <p>Lightspeed Bubble <a class="link" onclick="loadLexi('LightspeedBubble')">Spawn</a></p>
+      <p>Glider Advancer (pushes by 60ticks) <a class="link" onclick="loadLexi('advancer')">Spawn</a></p>
+      <p>Sawtooth 177 <a class="link" onclick="loadLexi('sawtooth177')">Spawn</a></p>
+      <p>Sawtooth x3 <a class="link" onclick="loadLexi('sawtooth3')">Spawn</a></p>
+      <p>Quadratic Pusher <a class="link" onclick="loadLexi('quadpush')">Spawn</a></p>
+      <p>Elbow Ladder 1 <a class="link" onclick="loadLexi('elbow1')">Spawn</a></p>
+      <p>Elbow Ladder 2 <a class="link" onclick="loadLexi('elbow2')">Spawn</a></p>
+      <p>Conga Line Switch Engine Extender <a class="link" onclick="loadLexi('congaline')">Spawn</a></p>
+      <p>Broken Lines <a class="link" onclick="loadLexi('brokenlines')">Spawn</a></p>
+      <p>Blockstacker <a class="link" onclick="loadLexi('blockstacker')">Spawn</a></p>
+      <p>Buff guy with hat synthesis (made by me) <a class="link" onclick="loadLexi('buffguywithhatsynth')">Spawn</a></p>
+      <p>Thank You <a class="link" onclick="loadLexi('thankyou')">(Spawn)</a></p>
+      <p>Kickback Chain <a class="link" onclick="loadLexi('kickbackchain')">(Spawn)</a></p>
+      <p>Kickback Chain Static <a class="link" onclick="loadLexi('asin')">(Spawn)</a></p>
+      <p>Bulldozer <a class="link" onclick="loadLexi('bulldozerLol')">(Spawn)</a></p>
+      <p>Legendary Partial Wick <a class="link" onclick="loadLexi('partialwick')">(Spawn)</a></p>
+      <p>Line Crosser <a class="link" onclick="loadLexi('linecrosser')">(Spawn)</a></p>
+      <p>Double Line Crosser <a class="link" onclick="loadLexi('doubleLine')">(Spawn)</a></p>
+      <p>Glider Tripwire <a class="link" onclick="loadLexi('gliderDetecter')">Spawn</a></p>
+      <p>Fermat Primes Computer <a class="link" onclick="loadLexi('fermatprimes')">Spawn</a></p>
+      <p>Glider to 2EC Converter <a class="link" onclick="loadLexi('glider2ec')">Spawn</a></p>
+      <p>Turing Machine <a class="link" onclick="loadLexi('tmachine')">Spawn</a></p>
+      <p>Cambrian Explosion <a class="link" onclick="loadLexi('shtshow')">Spawn</a></p>
+      <p>Growing Pi Waveship (87k) <a class="link" onclick="loadLexi('growingPiwaveship')">Spawn</a></p>
+      <p>Loafers made of Loafers <a class="link" onclick="loadLexi('loaferception')">Spawn</a></p>
+      <p>Gliders made of LWSS <a class="link" onclick="loadLexi('gliderception')">Spawn</a></p>
+      <p>Solifuge Eater <a class="link" onclick="loadLexi('solifugeeat')">Spawn</a></p>
+      <p>Sir Robin Eater <a class="link" onclick="loadLexi('knighteater')">Spawn</a></p>
+      <p>Spiral Snarkstretcher <a class="link" onclick="loadLexi('snarkstretcher')">Spawn</a></p>
+      <p>Sierpinski Generator <a class="link" onclick="loadLexi('sierp')">Spawn</a></p>
     </div>
   </div>
 </div>
-<script>
-
-</script>
-
+</div>
 <div id="promptMenuContainer">
   <div id = "promptMenu" class="bigmenu" >
     <div id="promptBack" class="bigmenu-back"></div>
