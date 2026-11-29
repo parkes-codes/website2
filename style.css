@@ -260,7 +260,7 @@ a, a:visited, a:active, a:focus {
   display: flex;
   flex-direction: row;
 }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .section-row {
     flex-direction: column !important;
     align-items: center !important;
@@ -305,7 +305,7 @@ a, a:visited, a:active, a:focus {
 }
 #profile-links-row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   justify-items: center;
   align-items: center;
   padding: 0px 15px 20px 15px;
@@ -321,18 +321,6 @@ a, a:visited, a:active, a:focus {
 #profile-links-row > * {
   margin: 0; /* Remove margin, spacing handled by grid gaps */
   width: 100%;
-}
-@media (min-width: 650px) and (max-width: 9000px) {
-  #profile-links-row {
-    grid-template-columns: repeat(auto-fit, minmax(20px, 1fr));
-  }
-}
-@media (max-width: 500px) {
-  #profile-links-row {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 10px;
-    row-gap: 10px;
-  }
 }
 .profilepic-link {
   z-index: 4;
