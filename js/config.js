@@ -1,3 +1,3 @@
 export const someData = {
-    lastUpdated: "2026-12-02"
+    lastUpdated: "2026-12-04"
 }
