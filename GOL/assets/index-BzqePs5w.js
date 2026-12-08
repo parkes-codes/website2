@@ -23,7 +23,7 @@ b$41b$41b$6b2o33b$6b2o33b$19bo21b$19b3o19b$20b2o19b$20bo20b$41b$18b2obo19b$18b4o
 bo7bo4b2o2bo2b2o2bo2bob$6bo5bo8b7o8bo5bo6b$6bo5bo8bo5bo8bo5bo6b$6bo5bo7b3o3b3o7bo5bo6b$bo2bo2b2o2bo25bo2b2o2bo2bob$o8bo12bo3bo12bo8bo$o3bo17bo3bo17bo3bo$4o18bo3bo18b4o$19bo2bo3bo2bo19b$20b3o3b3o20b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$
 49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$49b$20b3o3b3o20b$19bo2bo3bo2bo19b$4o18bo3bo18b4o$o3bo17bo3bo17bo3bo$o8bo12bo3bo12bo8bo$bo2bo2b2o2bo25bo2b2o2bo2bob$6bo5bo7
 b3o3b3o7bo5bo6b$6bo5bo8bo5bo8bo5bo6b$6bo5bo8b7o8bo5bo6b$bo2bo2b2o2bo2b2o4bo7bo4b2o2bo2b2o2bo2bob$o8bo3b2o4b11o4b2o3bo8bo$o3bo9b2o17b2o9bo3bo$4o11b19o11b4o$16bobo11bobo16b$19b11o19b$19bo9bo19b$20b9o20b$24bo24b$20b3o3b3o20b$22bo3bo22b$49b$21b3ob3o21b$2
-1b3ob3o21b$20bob2ob2obo20b$20b3o3b3o20b$21bo5bo21b!`,p46mwss:`x = 40, y = 29, rule = B3/S23
+1b3ob3o21b$20bob2ob2obo20b$20b3o3b3o20b$21bo5bo21b!`,p46mwss:`x = 40,y = 29, rule = B3/S23
 6bo33b$6b3o31b$9bo30b$8b2o30b$5bo34b$3b3o34b$2bo37b$2b2o36b$10b2o28b$2b2o6bobo27b$2bobo7b2o26b$3bo6bobo27b$3o7b2o28b$o39b$40b$40b$40b$35b2o3b$35b2o3b$17b2o6b3o12b$10b2o4bobo6bo14b$6b2o2b2o4bo8b3o8b2o2b$5bobo7b2o19bo3b$5bo13b2o16b3o$4b2o14bo4bo13bo$20
 bobobobo13b$21b2ob2obo12b$27bo12b$27b2o11b!`,p69spiral:`x = 21, y = 21, rule = B3/S23
 10b3o8b$10bo2bo7b$10bo2bo7b$12b2o7b$21b$21b$21b$b3o17b$o2bo17b$o20b$3o15b3o$20bo$17bo2bo$17b3ob$21b$21b$21b$7b2o12b$7bo2bo10b$7bo2bo10b$8b3o10b!`,"c/3spaceship":`x = 16, y = 5, rule = B3/S23
