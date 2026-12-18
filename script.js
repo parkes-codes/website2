@@ -22,16 +22,15 @@ const profileLinksArr = Array.from(document.querySelectorAll('.profilepic-link')
 });
 
 function handleProjectButtonLink(e) {
-  let url = e.currentTarget.getAttribute('data-url');
+  const url = e.currentTarget.getAttribute('data-url');
+
   if (
-    url && 
+    url &&
     e.currentTarget.tagName === 'BUTTON' &&
     e.currentTarget.getAttribute('type') !== 'submit' &&
     (!e.currentTarget.hasAttribute("onclick") || e.currentTarget.id === "fun-project-btn")
   ) {
-    if (e.type === 'click' || e.key === "Enter" || e.key === " ") {
-      window.open(url, "_blank");
-    }
+    window.location.href = url;
   }
 }
 
